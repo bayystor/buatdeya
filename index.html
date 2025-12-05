@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>DARI BAYU</title>
+ <style>
+ body {
+ font-family: Arial, sans-serif;
+ text-align: center;
+ background: linear-gradient(to bottom, #000000, #00008B);
+ overflow: hidden;
+ padding: 50px;
+ position: relative;
+ }
+ .container {
+ background-color: rgba(255, 255, 255, 0.9);
+ border-radius: 10px;
+ box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+ padding: 20px;
+ position: relative;
+ z-index: 1;
+ }
+ .rounded-img {
+ border-radius: 50%;
+ max-width: 150px;
+ height: auto;
+ }
+ h1 {
+ color: #800000;
+ }
+ p {
+ font-size: 18px;
+ color: #101628;
+ }
+ .marquee {
+ color: maroon;
+ font-size: 24px;
+ white-space: nowrap;
+ overflow: hidden;
+ box-sizing: border-box;
+ animation: marquee 10s linear infinite;
+ }
+ @keyframes marquee {
+ 0% { transform: translateX(100%); }
+ 100% { transform: translateX(-100%); }
+ }
+ .dot {
+ position: absolute;
+ border-radius: 50%;
+ background: rgba(255, 255, 255, 0.2);
+ animation: move 5s infinite;
+ }
+ @keyframes move {
+ 0% { transform: translate(0, 0); }
+ 50% { transform: translate(100px, 100px); }
+ 100% { transform: translate(0, 0); }
+ }
+ .star {
+ position: absolute;
+ background: white;
+ border-radius: 50%;
+ animation: fall 5s infinite;
+ }
+ @keyframes fall {
+ 0% { transform: translateY(-100px); opacity: 1; }
+ 100% { transform: translateY(100vh); opacity: 0; }
+ }
+ .menu {
+ margin: 20px 0;
+ }
+ .menu button {
+ padding: 10px 20px;
+ margin: 0 10px;
+ background-color: #800000;
+ color: white;
+ border: none;
+ border-radius: 5px;
+ cursor: pointer;
+ }
+ .menu button:hover {
+ background-color: #6b0000;
+ }
+ .hidden {
+ display: none;
+ }
+ .photo-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 10px;
+ }
+ .photo-grid img {
+ width: 100%;
+ height: auto;
+ }
+ </style>
+</head>
+<body>
+
+<div class="container" id="loading-content">
+ <h1>Welcomeeee Zerviaa!</h1>
+ <img src="https://files.catbox.moe/ahfvle" alt="Foto Ulang Tahun" class="rounded-img">
+ <div class="menu">
+ <button onclick="showMainContent()">Lanjut</button>
+ </div>
+</div>
+
+<div class="container hidden" id="main-content">
+ <h1>Selamat Ulang Tahun, <span id="nama">Nama</span>!</h1>
+ <img src="https://files.catbox.moe/z8u40r" alt="Foto Ulang Tahun" class="rounded-img">
+ <h1 class="marquee">SELAMAT ULANG TAHUN<h1/>
+ <p>HBD YAA SAYANGG MOGAA PANJAGG UMURRRR SEHATT SELALUU LANJUT NYAA DOAA SENDIRI DAH GEDE, MAKASIH YA UDAH NEMENIN AKU SAMPE SEKARANG, DARI AKU SUSAH SAMPE SENENG AKU SAYANG SAMA KAMU JADI JAN PERGI YAAA, SEHATT SEHATTT YAA NONA MANISS.</p>
+ <audio controls autoplay>
+ <source src="https://sf16-ies-music-va.tiktokcdn.com/obj/musically-maliva-obj/7269080508386659078.mp3" type="audio/mpeg">
+ Browser Anda tidak mendukung elemen audio.
+ </audio>
+ <div class="menu">
+ <button onclick="showPhotos()">Foto Kenangan</button>
+ </div>
+</div>
+
+<div class="container hidden" id="photo-content">
+ <h1>Foto Kenangan</h1>
+ <p>HALOOO DEAAAAA LIATT DEHHH SEBERAPAA BAHAGIAA KUU PASS KETEMUU KAMUU, SENYUM KU BEGITUU CERIAAAA, MAKASIHH YAAAAAAA UDAHHHHHH MAUU SAMAA ORANGGG KAYAAA AKUUUU, SEHTT SEHATTT YAAA BUNGAA FAVORIT KU</p>
+ <div class="photo-grid">
+ <img src="https://files.catbox.moe/pu8nl8.jpg" alt="Foto 1">
+ <img src="https://files.catbox.moe/wz3mm0.jpg" alt="Foto 2">
+ <img src="https://files.catbox.moe/im7f3z.jpg" alt="Foto 3">
+ <img src="https://files.catbox.moe/s6w19g.jpg" alt="Foto 4">
+ </div>
+</div>
+
+<script>
+ function gantiNama(nama) {
+ document.getElementById('nama').innerText = nama;
+ }
+
+ gantiNama('Zerfia Inzi Deasti Arifin');
+
+ const createDots = () => {
+ for (let i = 0; i < 30; i++) {
+ const dot = document.createElement('div');
+ dot.className = 'dot';
+ dot.style.width = Math.random() * 10 + 'px';
+ dot.style.height = dot.style.width;
+ dot.style.left = Math.random() * window.innerWidth + 'px';
+ dot.style.top = Math.random() * window.innerHeight + 'px';
+ dot.style.animationDuration = Math.random() * 5 + 3 + 's';
+ document.body.appendChild(dot);
+ }
+ };
+
+ const createStars = () => {
+ for (let i = 0; i < 20; i++) {
+ const star = document.createElement('div');
+ star.className = 'star';
+ star.style.width = Math.random() * 5 + 2 + 'px';
+ star.style.height = star.style.width;
+ star.style.left = Math.random() * window.innerWidth + 'px';
+ star.style.animationDuration = Math.random() * 3 + 2 + 's';
+ document.body.appendChild(star);
+ }
+ };
+
+ createDots();
+ createStars();
+
+ function showMainContent() {
+ document.getElementById('loading-content').classList.add('hidden');
+ document.getElementById('main-content').classList.remove('hidden');
+ }
+
+ function showPhotos() {
+ document.getElementById('main-content').classList.add('hidden');
+ document.getElementById('photo-content').classList.remove('hidden');
+ }
+</script>
+
+</body>
+</html>
